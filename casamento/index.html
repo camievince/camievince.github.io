@@ -17,8 +17,8 @@ var CONFIG = {
   virada: Date.UTC(2026, 11, 8, 16, 0),   // 08/12/2026 12:00 em Cuiabá (16:00 UTC)
   festa: 'https://script.google.com/macros/s/AKfycbwGblUhJ_iyuFtTfobUQpAoGhC_ALiz0x5HjRDON1rZxBDsjCCm9T58kp8cFWF-k1iWgA/exec',
   albumChurrasco: '',   // link do álbum do churrasco (vazio = "em breve")
-  albumFesta: '',       // link do álbum da festa (vazio = "em breve")
-  fotosDoPessoal: 'https://photos.app.goo.gl/hDLR4aqrbXUb8PsT9'   // álbum compartilhado onde todo mundo vê e manda fotos
+  albumFesta: 'https://photos.app.goo.gl/hDLR4aqrbXUb8PsT9',   // álbum da festa (o que já existia)
+  fotosDoPessoal: ''   // botão extra "Fotos do pessoal" (vazio = some)
 };
 var verFotos = /[?&]fotos\b/.test(location.search) || Date.now() >= CONFIG.virada;
 var destino = Date.now() < CONFIG.viradaFesta ? CONFIG.churrasco : CONFIG.festa;
@@ -70,9 +70,9 @@ a.album.pessoal{background:var(--amarelo);border-color:var(--creme);box-shadow:0
 </header>
 <main>
   <h1>As fotos!</h1>
-  <div class="aviso"><b>Logo logo nos álbuns 📸</b>As fotos dos fotógrafos estão chegando e vão aparecer aqui em breve. Enquanto isso, já dá para ver e compartilhar as fotos do pessoal!</div>
+  <div class="aviso"><b>Logo logo nos álbuns 📸</b>As fotos dos fotógrafos chegam em breve. Enquanto isso, já dá para ver as fotos do pessoal e mandar as suas nos álbuns abaixo!</div>
   <a class="album pessoal" id="pessoal" href="#" target="_blank" rel="noopener"><b>Fotos do pessoal 💛</b><span>Veja e mande as suas</span></a>
-  <div class="sub">Álbuns oficiais</div>
+  <div class="sub">Álbuns</div>
   <a class="album" id="churrasco" href="#" target="_blank" rel="noopener"><b>Churrasco 🔥</b><span>Sábado · 05.12</span></a>
   <a class="album" id="festa" href="#" target="_blank" rel="noopener"><b>Festa 🌈</b><span>Segunda · 07.12 · Winchester Pub</span></a>
   <div class="obg">Obrigado por celebrar com a gente 💛</div>
@@ -81,7 +81,7 @@ a.album.pessoal{background:var(--amarelo);border-color:var(--creme);box-shadow:0
 
 <script>
 document.getElementById('linkFesta').href = destino;
-document.getElementById('pessoal').href = CONFIG.fotosDoPessoal;
+if (CONFIG.fotosDoPessoal) document.getElementById('pessoal').href = CONFIG.fotosDoPessoal; else document.getElementById('pessoal').style.display = 'none';
 [['churrasco', CONFIG.albumChurrasco], ['festa', CONFIG.albumFesta]].forEach(function (a) {
   var el = document.getElementById(a[0]);
   if (a[1]) el.href = a[1];
