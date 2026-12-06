@@ -2,8 +2,90 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cami & Vince</title>
-<!-- SEGUNDA 07/12: leva para o app da festa (mural e TV do bar). É a mesma página que já está no ar hoje -->
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwGblUhJ_iyuFtTfobUQpAoGhC_ALiz0x5HjRDON1rZxBDsjCCm9T58kp8cFWF-k1iWgA/exec">
-<script>location.replace("https://script.google.com/macros/s/AKfycbwGblUhJ_iyuFtTfobUQpAoGhC_ALiz0x5HjRDON1rZxBDsjCCm9T58kp8cFWF-k1iWgA/exec");</script>
-<style>body{font-family:system-ui,sans-serif;background:#F6F1E7;color:#14213D;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#B02D6E;font-weight:700}</style>
-</head><body><p>Abrindo o casamento de Cami &amp; Vince…<br><a href="https://script.google.com/macros/s/AKfycbwGblUhJ_iyuFtTfobUQpAoGhC_ALiz0x5HjRDON1rZxBDsjCCm9T58kp8cFWF-k1iWgA/exec">Toque aqui se não abrir</a></p></body></html>
+<!--
+  PÁGINA AUTOMÁTICA DO QR DO COPO (06/12/2026)
+  - Até SEGUNDA 07/12 às 12h (Cuiabá, UTC-4): abre o mural do churrasco.
+  - De segunda 12h até TERÇA 08/12 às 12h: abre o mural da festa.
+  - Depois: mostra a página das fotos.
+  - Para ver a página das fotos antes da hora: camievince.github.io/casamento/?fotos
+  Para trocar algo, mude só as linhas do bloco CONFIG abaixo.
+-->
+<script>
+var CONFIG = {
+  viradaFesta: Date.UTC(2026, 11, 7, 16, 0),   // 07/12/2026 12:00 em Cuiabá (16:00 UTC)
+  churrasco: 'https://script.google.com/macros/s/AKfycbzqG5TFJHg4a8P489X1cm97a9587LNpk68iQQsVqu7BEbNzyLzPRkikEfT6nKAGPXin_w/exec',
+  virada: Date.UTC(2026, 11, 8, 16, 0),   // 08/12/2026 12:00 em Cuiabá (16:00 UTC)
+  festa: 'https://script.google.com/macros/s/AKfycbwGblUhJ_iyuFtTfobUQpAoGhC_ALiz0x5HjRDON1rZxBDsjCCm9T58kp8cFWF-k1iWgA/exec',
+  albumChurrasco: '',   // link do álbum do churrasco (vazio = "em breve")
+  albumFesta: '',       // link do álbum da festa (vazio = "em breve")
+  fotosDoPessoal: 'https://photos.app.goo.gl/hDLR4aqrbXUb8PsT9'   // álbum compartilhado onde todo mundo vê e manda fotos
+};
+var verFotos = /[?&]fotos\b/.test(location.search) || Date.now() >= CONFIG.virada;
+var destino = Date.now() < CONFIG.viradaFesta ? CONFIG.churrasco : CONFIG.festa;
+if (!verFotos) location.replace(destino);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=DM+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#F6F1E7;--marinho:#14213D;--amarelo:#FCBF49}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--marinho);color:var(--creme);font-family:'DM Sans',system-ui,sans-serif;text-align:center}
+.festa,.fotos{display:none}
+.mostra-festa .festa,.mostra-fotos .fotos{display:block}
+.festa{padding:30vh 20px 0}
+.festa a{color:var(--amarelo);font-weight:800}
+.topo{position:relative;overflow:hidden;padding:44px 16px 56px;
+  background:repeating-conic-gradient(from 0deg at 50% 115%,#E63946 0 7deg,#F77F00 7deg 14deg,#FCBF49 14deg 21deg,#2A9D5C 21deg 28deg,#1D7FD0 28deg 35deg,#3D3B9E 35deg 42deg,#8E44AD 42deg 49deg)}
+.topo:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-30px;height:60px;background:var(--marinho);border-top:4px solid var(--creme);border-radius:50% 50% 0 0}
+.contorno{text-shadow:0.045em 0 0 #14213D,-.045em 0 0 #14213D,0 .045em 0 #14213D,0 -.045em 0 #14213D,.032em .032em 0 #14213D,-.032em .032em 0 #14213D,.032em -.032em 0 #14213D,-.032em -.032em 0 #14213D,.042em .017em 0 #14213D,-.042em .017em 0 #14213D,.042em -.017em 0 #14213D,-.042em -.017em 0 #14213D,.017em .042em 0 #14213D,-.017em .042em 0 #14213D,.017em -.042em 0 #14213D,-.017em -.042em 0 #14213D}
+.contorno.sombra{text-shadow:0.045em 0 0 #14213D,-.045em 0 0 #14213D,0 .045em 0 #14213D,0 -.045em 0 #14213D,.032em .032em 0 #14213D,-.032em .032em 0 #14213D,.032em -.032em 0 #14213D,-.032em -.032em 0 #14213D,.042em .017em 0 #14213D,-.042em .017em 0 #14213D,.042em -.017em 0 #14213D,-.042em -.017em 0 #14213D,.017em .042em 0 #14213D,-.017em .042em 0 #14213D,.017em -.042em 0 #14213D,-.017em -.042em 0 #14213D,.07em .08em 0 #14213D}
+.eyebrow{font-weight:800;letter-spacing:.25em;text-transform:uppercase;font-size:13px;text-shadow:0 0 3px #14213D,0 0 3px #14213D,0 0 2px #14213D}
+.nomes{font-family:'Grand Hotel',cursive;font-size:64px;line-height:1;margin:6px 0}
+.data{font-family:'Grand Hotel',cursive;font-size:30px;color:var(--amarelo)}
+main{max-width:460px;margin:0 auto;padding:28px 16px 48px}
+h1{font-family:'Grand Hotel',cursive;font-weight:400;font-size:40px;margin:0 0 6px}
+p{margin:0 0 22px;opacity:.85;line-height:1.45}
+.aviso{margin:0 0 22px;padding:16px 18px;border:2px dashed var(--amarelo);border-radius:18px;line-height:1.45}
+.aviso b{display:block;font-family:'Grand Hotel',cursive;font-weight:400;font-size:28px;color:var(--amarelo);margin-bottom:4px}
+a.album{display:block;margin:0 0 14px;padding:20px 18px;border-radius:18px;background:var(--creme);color:var(--marinho);text-decoration:none;border:3px solid var(--amarelo);box-shadow:0 5px 0 var(--amarelo)}
+a.album b{display:block;font-family:'Grand Hotel',cursive;font-weight:400;font-size:34px;line-height:1.1}
+a.album span{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+a.album:active{transform:translateY(3px);box-shadow:0 2px 0 var(--amarelo)}
+a.album.breve{background:transparent;color:var(--creme);border-style:dashed;box-shadow:none;opacity:.7;pointer-events:none}
+a.album.pessoal{background:var(--amarelo);border-color:var(--creme);box-shadow:0 5px 0 var(--creme)}
+.sub{margin:26px 0 12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--amarelo)}
+.obg{margin-top:30px;font-family:'Grand Hotel',cursive;font-size:28px;color:var(--amarelo)}
+</style>
+</head><body>
+<script>document.body.className = verFotos ? 'mostra-fotos' : 'mostra-festa';</script>
+<noscript><p style="padding:30vh 20px 0"><a style="color:#FCBF49" href="https://script.google.com/macros/s/AKfycbwGblUhJ_iyuFtTfobUQpAoGhC_ALiz0x5HjRDON1rZxBDsjCCm9T58kp8cFWF-k1iWgA/exec">Toque aqui para abrir o casamento de Cami &amp; Vince</a></p></noscript>
+
+<div class="festa"><p>Abrindo o casamento de Cami &amp; Vince…<br><a id="linkFesta" href="#">Toque aqui se não abrir</a></p></div>
+
+<div class="fotos">
+<header class="topo">
+  <div class="eyebrow">O casamento de</div>
+  <div class="nomes contorno sombra">Cami &amp; Vince</div>
+  <div class="data contorno">12.2026</div>
+</header>
+<main>
+  <h1>As fotos!</h1>
+  <div class="aviso"><b>Logo logo nos álbuns 📸</b>As fotos dos fotógrafos estão chegando e vão aparecer aqui em breve. Enquanto isso, já dá para ver e compartilhar as fotos do pessoal!</div>
+  <a class="album pessoal" id="pessoal" href="#" target="_blank" rel="noopener"><b>Fotos do pessoal 💛</b><span>Veja e mande as suas</span></a>
+  <div class="sub">Álbuns oficiais</div>
+  <a class="album" id="churrasco" href="#" target="_blank" rel="noopener"><b>Churrasco 🔥</b><span>Sábado · 05.12</span></a>
+  <a class="album" id="festa" href="#" target="_blank" rel="noopener"><b>Festa 🌈</b><span>Segunda · 07.12 · Winchester Pub</span></a>
+  <div class="obg">Obrigado por celebrar com a gente 💛</div>
+</main>
+</div>
+
+<script>
+document.getElementById('linkFesta').href = destino;
+document.getElementById('pessoal').href = CONFIG.fotosDoPessoal;
+[['churrasco', CONFIG.albumChurrasco], ['festa', CONFIG.albumFesta]].forEach(function (a) {
+  var el = document.getElementById(a[0]);
+  if (a[1]) el.href = a[1];
+  else { el.className += ' breve'; el.querySelector('span').textContent += ' · em breve'; el.removeAttribute('href'); }
+});
+</script>
+</body></html>
