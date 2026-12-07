@@ -34,7 +34,7 @@ body{margin:0;min-height:100vh;background:var(--marinho);color:var(--creme);font
 .festa{padding:30vh 20px 0}
 .festa a{color:var(--amarelo);font-weight:800}
 .topo{position:relative;overflow:hidden;padding:44px 16px 56px;
-  background:repeating-conic-gradient(from 0deg at 50% var(--cy,45%),#E63946 0.0000deg 8.5714deg,#F77F00 8.5714deg 17.1429deg,#FCBF49 17.1429deg 25.7143deg,#2A9D5C 25.7143deg 34.2857deg,#1D7FD0 34.2857deg 42.8571deg,#3D3B9E 42.8571deg 51.4286deg,#8E44AD 51.4286deg 60.0000deg)}
+  background:repeating-conic-gradient(from 0deg at 50% 115%,#E63946 0.0000deg 8.5714deg,#F77F00 8.5714deg 17.1429deg,#FCBF49 17.1429deg 25.7143deg,#2A9D5C 25.7143deg 34.2857deg,#1D7FD0 34.2857deg 42.8571deg,#3D3B9E 42.8571deg 51.4286deg,#8E44AD 51.4286deg 60.0000deg)}
 .topo:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-30px;height:60px;background:var(--marinho);border-top:4px solid var(--creme);border-radius:50% 50% 0 0}
 .contorno{text-shadow:0.045em 0 0 #14213D,-.045em 0 0 #14213D,0 .045em 0 #14213D,0 -.045em 0 #14213D,.032em .032em 0 #14213D,-.032em .032em 0 #14213D,.032em -.032em 0 #14213D,-.032em -.032em 0 #14213D,.042em .017em 0 #14213D,-.042em .017em 0 #14213D,.042em -.017em 0 #14213D,-.042em -.017em 0 #14213D,.017em .042em 0 #14213D,-.017em .042em 0 #14213D,.017em -.042em 0 #14213D,-.017em -.042em 0 #14213D}
 .contorno.sombra{text-shadow:0.045em 0 0 #14213D,-.045em 0 0 #14213D,0 .045em 0 #14213D,0 -.045em 0 #14213D,.032em .032em 0 #14213D,-.032em .032em 0 #14213D,.032em -.032em 0 #14213D,-.032em -.032em 0 #14213D,.042em .017em 0 #14213D,-.042em .017em 0 #14213D,.042em -.017em 0 #14213D,-.042em -.017em 0 #14213D,.017em .042em 0 #14213D,-.017em .042em 0 #14213D,.017em -.042em 0 #14213D,-.017em -.042em 0 #14213D,.07em .08em 0 #14213D}
@@ -123,7 +123,7 @@ document.getElementById('linkFesta').href = destino;
     }
     return pts;
   }
-  // os raios (iguais às capas): 42 raios, 7 cores na ordem das capas, centro atrás do nome; amarelo = 3º raio
+  // os raios (iguais às capas): 42 raios, 7 cores na ordem das capas, centro embaixo da página (50% 115%); amarelo = 3º raio
   var CY = 0;
   function emCimaDoAmarelo(x, y, W, H, raio) {
     var dx = x - W * .5, dy = y - CY, d = Math.sqrt(dx * dx + dy * dy), F = 360 / 42;
@@ -135,9 +135,7 @@ document.getElementById('linkFesta').href = destino;
   function desenha() {
     var topo = document.getElementById('topo'), box = document.getElementById('enfeites');
     var W = topo.offsetWidth, H = topo.offsetHeight, r = rnd(7);
-    var nb = topo.querySelector('.nomes').getBoundingClientRect(), tb = topo.getBoundingClientRect();
-    CY = nb.top - tb.top + nb.height * .62;           // centro dos raios logo abaixo do meio do nome
-    topo.style.setProperty('--cy', CY + 'px');
+    CY = H * 1.15;                                    // centro dos raios: 50% 115% (como antes)
     var cx = caixas(topo, [].slice.call(topo.querySelectorAll('.arco, .nomes, .data')), 4);
     cx.push([-1, H - 52, W + 1, H + 1]);            // a curva de baixo
     var html = '';
